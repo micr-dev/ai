@@ -17,7 +17,7 @@ Polling saves `.json` and, for a text-schema run, `.md`. Existing files require 
 
 ## Recover before replacing
 
-Before switching providers, changing research depth, or substituting manual searches after an error:
+Use this procedure for long-running or billable jobs such as deep research, FindAll and batch jobs. For simple searches and page fetches, follow the fallback chain in [SKILL.md](../SKILL.md). Before replacing a job or switching methods:
 
 1. Inspect the original response, request ID, elapsed time and provider logs. Distinguish input rejection, client timeout, server research deadline, authentication, quota and rate limits. Check automatic retries: total command duration is not necessarily one request's duration.
 2. Check current help and primary documentation for a supported correction. Fix invalid input before resubmitting. For timeouts, retrieve existing work first; extend a client deadline only if the server can still finish. A longer client wait cannot extend a fixed server budget.
@@ -33,7 +33,7 @@ Choose depth by the evidence work required:
 1. Use deep research when the user requests it. Otherwise, use it when the task requires sustained investigation across interdependent questions or many primary sources, or when ordinary search leaves material contradictions or evidence gaps that deeper investigation can resolve. A complex technical decision, literature review or market analysis can justify starting directly with deep research; a token preliminary search is not required.
 2. Keep ordinary search and extraction for a focused fact, a known page, or a comparison that a few primary sources can resolve. Words such as "research" or "comprehensive" are signals to assess scope, not automatic escalation. A broken provider or missing credit alone does not justify deeper work.
 3. Respect explicit limits such as "quick answer", "no deep research", a deadline or a spending cap. State the reason for choosing deep research and its scope briefly, then proceed without asking for permission again when it fits those limits.
-4. Define the question, date range, evidence requirements, deliverable and stopping condition before starting. Choose the least costly adequate processor and a provider with working access. This permission covers bounded research using existing configured access and available allowance; it does not authorize credit top-ups, new subscriptions, exceeding a budget or disclosure of private data.
+4. Define the question, date range, evidence requirements, deliverable and stopping condition before starting. A maximum source count is a ceiling. Before answering, identify the passage supporting each requested fact. For a dated event, match the event to a dateline, publication metadata or dated statement from the original publisher. A date in the URL and a repurposed project domain are leads. If the extractor dropped the dateline, retrieve the same page with the next extractor; this uses one distinct page. Stop as soon as the evidence covers the question and use the requested format. Choose the least costly adequate processor and a provider with working access. This permission covers bounded research using existing configured access and available allowance; it does not authorize credit top-ups, new subscriptions, exceeding a budget or disclosure of private data.
 5. If the selected provider fails, follow [Recover before replacing](#recover-before-replacing). Any replacement must preserve the requested evidence scope and spending limits; report a blocker when none can.
 
 ### Optional multi-agent deep research
@@ -90,4 +90,4 @@ When selecting Kagi's research assistant under the same criteria, load the prese
 
 ## Deliver
 
-Report the result location or run ID, evidence, limitations and unresolved contradictions. Do not present a provider-generated report unread or call it comprehensive without checking its coverage. No deep-research job was started during consolidation. Parallel live access was blocked by insufficient credit on 2026-10-28.
+Report the result location or run ID, evidence, limitations and unresolved contradictions. Do not present a provider-generated report unread or call it comprehensive without checking its coverage. No deep-research job was started during consolidation.

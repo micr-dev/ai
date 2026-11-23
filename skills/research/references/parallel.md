@@ -28,7 +28,7 @@ Read the saved JSON when terminal output truncates. Pass each URL separately, at
 
 `PARALLEL_API_KEY` overrides saved credentials. `parallel-cli auth --json` reports credential sources without exposing their values. Control-API account operations require additional OAuth access; a working search key does not establish that access.
 
-On credit or authentication errors, report the exact condition. Do not purchase credit, initiate login or create repeated jobs automatically. During 2026-10-28 verification, live search failed for insufficient credit, although installed syntax was verified.
+On credit or authentication errors, report the exact condition. Do not purchase credit, initiate login or create repeated jobs automatically.
 
 For entity lists read [Entity discovery](entities.md). For deep research requested by the user or warranted by the task, read [Starting deep research](deep-research.md#starting-deep-research). Keep bulk enrichment and recurring monitors in `parallel-data-enrichment` and `parallel-monitor`.
 

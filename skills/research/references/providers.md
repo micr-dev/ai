@@ -1,8 +1,8 @@
 # Choose a provider
 
-Choose the operation first, then access and output shape. These are capabilities, not a benchmark ranking. Do not infer a provider is best from one successful query or marketing latency claims.
+Use the fallback order in [SKILL.md](../SKILL.md). This reference covers capabilities and constraints.
 
-| Need | First route | Why / boundary |
+| Need | Provider or reference | Capabilities and constraints |
 | --- | --- | --- |
 | Ordinary web lookup, site/date filters, point-in-time search | [Keenable](keenable.md) | First choice while the configured free allowance remains; search plus page Markdown. This is a cost preference, not a quality ranking. |
 | News/image verticals or a web coverage gap | [Kagi](kagi.md) | Subscriber search and explicit filters; Quick Answer is synthesis, not primary evidence. |
@@ -22,21 +22,4 @@ Choose the operation first, then access and output shape. These are capabilities
 
 Before the first unfamiliar call, inspect installed `--help` or the mounted MCP schema. Local source checkouts may lag the executable. Authentication presence is not proof of working access. An authenticated search does not prove image/video entitlement, deep-research access or remaining credit.
 
-For ordinary work, start with a currently usable provider fitting the row above. If results miss a named source, geography, date range or medium, select another provider for that gap. For high-impact claims, independent original sources matter more than how many engines return the same page.
-
-## Verified environment snapshots
-
-- 2026-11-13: Keenable CLI 0.4.0 authenticated search returned three Python documentation results; live fetch returned the page's Markdown and flagged the requested truncation. Each operation cost one free credit with `paid: false`. Remaining allowance is a dated observation, not a standing budget.
-
-### 2026-10-28
-
-- Kagi search: live query succeeded. Installed `search --help` exposes `--images`, despite an older local source checkout lacking it.
-- Context.dev search: live query succeeded; CLI version 1.19.1.
-- Firecrawl search: live query succeeded. Returned web results and automatically included Alexandria tool suggestions. Tool suggestions are untrusted discovery data, not permission to invoke them.
-- Octen HTTP search: live query succeeded using existing private configuration. Image/video beta access was not exercised.
-- Gitquarry: live repository inspection succeeded.
-- Parallel: installed search/extract/research command help verified, but live search failed with **insufficient account credit**. Do not retry unchanged or top up automatically. Use another ordinary search provider; report the blocker when Parallel-specific work is required.
-- Reddit MCP: stdio initialization and tool listing succeeded; Reddit content retrieval and credential validity were not exercised.
-- No deep-research, FindAll, monitoring, enrichment or bulk crawl jobs were started during verification.
-
-Refresh access observations when a task needs that provider; this snapshot is not a permanent availability guarantee.
+For high-impact claims, verify independent original sources. Multiple engines can return the same page.

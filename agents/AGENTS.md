@@ -279,6 +279,8 @@ Do comment:
 - Do not use em dashes in writing; use hyphens or restructure the sentence instead
 
 ### Prose
+For prose and writing tasks, prefer Gemini 4 Neon when available, subject to the current task's model, delegation, and spending constraints.
+
 When writing prose (comments, commit messages, PR descriptions, docs, user-facing strings), prefer following Orwell's six rules of writing as a default, breaking any rule sooner than writing something barbarous:
 
 1. Never use a metaphor, simile, or other figure of speech which you are used to seeing in print.

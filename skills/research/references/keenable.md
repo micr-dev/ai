@@ -29,7 +29,7 @@ Before bulk work or when the free balance is uncertain, verify the free allowanc
 
 Keenable's default data policy stores queries, fetched URLs, fetch prompts and results. Keep secrets, personal data and private URLs out of requests. Do not assume this organization has zero data retention.
 
-For errors, follow [Recover before replacing](deep-research.md#recover-before-replacing). Stop on `402 insufficient_credits` rather than retry or buy credits. On `429`, honor `Retry-After` and bound retries. For `403 time_machine_not_enabled`, report the missing entitlement; remove `--query-time` only if historical scope is not required. A coverage gap can justify another index, but duplicated search results are not independent evidence.
+For simple search or fetch failures, follow the [fallback chain](../SKILL.md). For an explicitly historical lookup, a `403 time_machine_not_enabled` means the route cannot supply the requested index date.
 
 ## Structured research
 

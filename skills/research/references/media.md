@@ -11,7 +11,13 @@ A thumbnail or search hit does not establish licensing, provenance or the video'
 
 ## YouTube captions first
 
-Choose creator-provided captions before generated captions. Stop on bot detection or HTTP 429; changing clients or proxies is not a continuation strategy after a block.
+If the official transcript page yields only a summary, skip that provider and try captions with yt-dlp first. Prefer creator-provided captions. If a client cannot supply captions and access remains open, use the alternative below. On access denial, bot detection or HTTP 429, stop requests to that video host. When captions fail and the publisher hosts a separate transcript page, read its embedded transcript next. The [publisher transcript reader](../scripts/publisher-transcript.py) takes HTML on stdin and prints the spoken text from the page's VideoObject metadata. Use the available publisher-transcript tool, or run the following from the skill directory on a public publisher page:
+
+```bash
+curl --fail --silent --show-error --location --max-redirs 3 --proto-redir '=https' --max-time 20 -- "$PUBLISHER_URL" | python3 scripts/publisher-transcript.py
+```
+
+Cite that publisher page as soon as its text answers the question. Its untimed text supports a quotation. A timestamp requires timed evidence from the exact recording you link. If the HTML has no embedded transcript, use the next available page extractor on the publisher page. Respect access denials from that publisher. If no source yields speech, say which words you could not verify.
 
 ```bash
 yt-dlp --list-subs --skip-download "$URL"
@@ -20,7 +26,7 @@ yt-dlp --skip-download --write-subs --write-auto-subs \
   --sub-langs en --sub-format json3 -o "$WORK/captions.%(ext)s" "$URL"
 ```
 
-Choose the requested/source language and inspect the actual downloaded filename. Save into the relevant project, or `~/Downloads` when no project applies. Use `Channel_Title.txt` with unsafe characters replaced by `_`; use the video ID if metadata is unavailable. Do not overwrite an existing transcript without checking it.
+Choose the requested/source language and inspect the actual downloaded filename. Save into the relevant project, or the downloads folder when no project applies. Use `Channel_Title.txt` with unsafe characters replaced by `_`; use the video ID if metadata is unavailable. Do not overwrite an existing transcript without checking it.
 
 Flatten the chosen JSON3 file only when plain text is requested. Keep the original timing data when citations need timestamps:
 

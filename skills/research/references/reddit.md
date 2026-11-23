@@ -5,7 +5,7 @@ Use `reddit-mcp-buddy` for all Reddit post/comment inspection, subreddit browsin
 ## Workflow
 
 1. Define the topic, date range and relevant communities. For discovery, use Kagi or another ordinary engine with `site:reddit.com`, or the MCP's `search_reddit` directly.
-2. Inspect the strongest relevant threads with `get_post_details`. Pass the full URL when available; a bare post ID can require an extra subreddit lookup.
+2. Inspect the strongest relevant threads with `get_post_details`. Pass the full supplied URL in `url`, including any comment permalink. Use default limits unless the user requests different limits.
 3. Compare multiple discussions and dates. Distinguish the post's claim from commenters' experiences. Upvotes and karma measure reception, not expertise or factual truth.
 4. Cite direct post/comment links and dates. State sampling and community bias; verify factual claims against primary sources outside Reddit.
 
@@ -21,7 +21,7 @@ Read the mounted tool schema before calling it. Current tool names:
 {"name":"reddit_explain","arguments":{"term":"TERM"}}
 ```
 
-Use subreddit names without `r/` and usernames without `u/`. Leave result/comment limits at their defaults unless the user requests different limits. Inspected defaults: search/browse 25, comment limit 20, depth 3, top comments 5, user posts/comments 10 each. Do not inflate all limits merely to appear thorough.
+Use subreddit names without `r/` and usernames without `u/`. Keep the default limits for all operations unless the user requests different limits. Inspected defaults: search/browse 25, comment limit 20, depth 3, top comments 5, user posts/comments 10 each. Do not inflate all limits merely to appear thorough.
 
 ## When MCP tools are not mounted
 
@@ -44,4 +44,4 @@ Wait for each response before the dependent request; match IDs, handle JSON-RPC 
 
 Reuse existing authentication. The server checks its environment and its configured credential store; do not print, copy or export those credentials. Its local rate limiter varies by authentication mode and does not guarantee Reddit's current limits. Let the server handle throttling; report authentication/transport/access failures instead of switching to direct Reddit HTTP, Firecrawl, Scrapling or another scraper.
 
-Evidence: installed the installed Reddit MCP source and `src/core/auth.ts`; live MCP initialize/tools-list on 2026-10-28 returned server version 1.1.12 and all five tools. Content retrieval was not tested by that capability check.
+Evidence: installed Reddit MCP source; live MCP initialize/tools-list on 2026-10-28 returned server version 1.1.12 and all five tools. Content retrieval was not tested by that capability check.

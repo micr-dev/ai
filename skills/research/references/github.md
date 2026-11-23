@@ -2,6 +2,11 @@
 
 Use repository discovery to find projects, exact code search to find implementations, and direct inspection for a known repository. Do not treat README marketing or stars as proof that an API behaves correctly.
 
+| Need | Provider order (first to last) |
+| --- | --- |
+| GitHub code | `gh search code QUERY --limit 5` → Gitquarry `gitquarry_code` when the repo is known → web search restricted to GitHub. Read the matching source file. |
+| GitHub repositories | Gitquarry `gitquarry_search` / `gitquarry --host github.com search QUERY --limit 5` → `gh search repos QUERY --limit 5` → web search restricted to GitHub. Inspect the repo and relevant files. |
+
 ```bash
 gitquarry --host github.com search 'topic' --format json --progress off
 gitquarry --host github.com search 'topic' --language rust --topic cli --limit 10 --format json --progress off

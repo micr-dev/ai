@@ -28,6 +28,7 @@ Microck's current AI operator stack: models, harnesses, AGENTS.md, hooks, MCPs, 
 
 ## Recent public setup changes
 
+- 23/11/2026: Updated prose model guidance; Updated MCP capability descriptions; Updated research routing and transcript guidance.
 - 22/11/2026: Added GPT 6.2 Astra to Secondary models.
 - 21/11/2026: Added GPT 6.2 Sol to Secondary models.
 - 19/11/2026: Updated skill invocation and communication guidance.
@@ -35,7 +36,6 @@ Microck's current AI operator stack: models, harnesses, AGENTS.md, hooks, MCPs, 
 - 17/11/2026: Updated full-send workflow and merge gate.
 - 16/11/2026: Updated local page hosting guidance; Updated code-review and to-tickets skills.
 - 14/11/2026: Updated Secondary model order; Added Keenable CLI; Updated research skill with Keenable.
-- 13/11/2026: Updated model selection and order; Updated CLI catalogue descriptions.
 
 ## Snapshot pages
 
@@ -182,7 +182,7 @@ The public skills directory currently exposes:
 
 ## AGENTS.md preview
 
-The public AGENTS.md preview is redacted. It has 498 lines in the current source file. It preserves the global manual's structure while omitting local paths, credentials, host details, and private environment values.
+The public AGENTS.md preview is redacted. It has 500 lines in the current source file. It preserves the global manual's structure while omitting local paths, credentials, host details, and private environment values.
 
 ## Answering rules
 
