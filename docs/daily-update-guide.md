@@ -2,7 +2,7 @@
 
 ## How it works
 
-`ai-site-sync.timer` runs at 09:30 Europe/Madrid and catches up after host downtime. It snapshots OMP settings, the curated lsops catalogue, redacted MCP, hook and extension evidence, and shared skills/manual. It asks MicroClaw to edit changed content, validates the candidate, then pushes through Vercel's Git integration. Unchanged sources skip the editor. Success requires the production commit and public file hashes to match. See [the contract](daily-update.md) for validation rules and inventory limits.
+`ai-site-sync.timer` runs at 09:30 Europe/Madrid and catches up after host downtime. It snapshots OMP settings, the curated lsops catalogue, redacted MCP, hook and extension evidence, and the shared manual. It asks MicroClaw to edit changed content, validates the candidate, then pushes through Vercel's Git integration. Unchanged sources skip the editor. Success requires the production commit and public file hashes to match. See [the contract](daily-update.md) for validation rules and inventory limits.
 
 The service retries failures after 30 minutes, with at most three starts per day. The hourly watchdog reports failures or a checkpoint older than 30 hours to the configured Discord system channel. This host must be online; its watchdog cannot alert while the host is down.
 
@@ -25,7 +25,6 @@ The private `source/cli.json`, `source/mcps.json` and `source/hooks.json` files 
 
 `source/models.json` records the selected order when the usage API is usable. `checkpoint.json` stores the two daily observations only after publication is verified. A log message saying model usage is unavailable means the model list stayed unchanged; inspect the API response and its freshness before the next run.
 
-The private snapshot also includes supported scripts for skills already linked on the public site. Review each script for private content before publication. The candidate secret scan covers scripts, but it cannot guarantee that they contain no sensitive information.
 
 ## Fix a failed run
 

@@ -24,21 +24,6 @@ class CheckpointInventoryTests(unittest.TestCase):
         current = {**previous, 'cli': '1', 'mcps': '2', 'hooks': '3'}
         self.assertEqual(sync.changed_sources(previous, current), ['cli', 'hooks', 'mcps'])
 
-    def test_bootstrap_does_not_republish_archived_skills(self):
-        with tempfile.TemporaryDirectory() as temporary:
-            root = Path(temporary)
-            source = root / 'source'
-            site = root / 'site'
-            site.mkdir()
-            (site / 'main.js').write_text("const paths = {'active': 'skills/active/SKILL.md'};")
-            for name in ('active', 'archived'):
-                (source / 'skills' / name).mkdir(parents=True)
-                (source / 'skills' / name / 'SKILL.md').write_text('current')
-                (site / 'skills' / name).mkdir(parents=True)
-                (site / 'skills' / name / 'SKILL.md').write_text('old')
-            changed = sync.bootstrap_sources({'skills/active': '1', 'skills/archived': '2'}, source, site)
-            self.assertIn('skills/active', changed)
-            self.assertNotIn('skills/archived', changed)
 
     def test_source_tree_detects_changes_and_rejects_symlinks(self):
         with tempfile.TemporaryDirectory() as temporary:
@@ -208,24 +193,6 @@ class InventoryTests(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, 'Unsupported'):
             sync.cli_inventory(catalogue)
 
-    def test_selected_skill_scripts_are_snapshotted_and_hashed(self):
-        with tempfile.TemporaryDirectory() as temporary:
-            root = Path(temporary)
-            skills = root / 'installed'
-            site = root / 'site'
-            site.mkdir()
-            (site / 'main.js').write_text("const paths = {'public': 'skills/public/SKILL.md'};")
-            for name in ('public', 'private'):
-                (skills / name / 'scripts').mkdir(parents=True)
-                (skills / name / 'SKILL.md').write_text('Skill instructions')
-                (skills / name / 'scripts/run.py').write_text('print(1)')
-            first = sync.capture_skills(skills, root / 'first', site)
-            self.assertEqual((root / 'first/skills/public/scripts/run.py').read_text(), 'print(1)')
-            self.assertFalse((root / 'first/skills/private/scripts/run.py').exists())
-            (skills / 'public/scripts/run.py').write_text('print(2)')
-            second = sync.capture_skills(skills, root / 'second', site)
-            self.assertNotEqual(first['skills/public'], second['skills/public'])
-            self.assertEqual(first['skills/private'], second['skills/private'])
 
 
     def test_hook_excerpts_exclude_strings_and_private_paths(self):
@@ -423,10 +390,8 @@ class DailyUpdateTests(unittest.TestCase):
         self.site = self.root / 'site'
         sync.command(['jj', 'git', 'init', str(self.site)])
         (self.site / 'agents').mkdir()
-        (self.site / 'skills/example').mkdir(parents=True)
         (self.site / 'index.html').write_text('<div class="change-group" data-group="22/10/2026"><div class="change-entry"><h3 class="change-title">Existing history</h3><p>Original detail</p></div></div><div id="example"></div>')
-        (self.site / 'main.js').write_text("const skillContentPaths = {'example': 'skills/example/SKILL.md'};\n")
-        (self.site / 'skills/example/SKILL.md').write_text('Public skill\n')
+        (self.site / 'main.js').write_text("const site = true;\n")
         (self.site / 'agents/AGENTS.md').write_text('Public instructions\n')
         sync.jj(self.site, 'describe', '-m', 'fixture')
         self.base = sync.jj(self.site, 'log', '--no-graph', '-r', '@', '-T', 'commit_id')
@@ -471,26 +436,24 @@ class DailyUpdateTests(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, 'allowlist'):
             sync.validate(self.site, self.base, ['omp'], self.report)
 
-    def test_selected_skill_script_is_allowed_but_private_skill_is_rejected(self):
-        script = self.site / 'skills/example/scripts/run.py'
-        script.parent.mkdir()
-        script.write_text('print("hello")\n')
-        self.assertEqual(sync.validate(self.site, self.base, ['omp'], self.report),
-                         ['skills/example/scripts/run.py'])
-        script.unlink()
-        private = self.site / 'skills/private/scripts/run.py'
-        private.parent.mkdir(parents=True)
-        private.write_text('print("private")\n')
-        with self.assertRaisesRegex(RuntimeError, 'unselected skill'):
-            sync.validate(self.site, self.base, ['omp'], self.report)
 
 
     def test_rejects_symlink_and_deletion(self):
-        (self.site / 'skills/example/SKILL.md').unlink()
+        (self.site / 'agents/AGENTS.md').unlink()
         with self.assertRaisesRegex(RuntimeError, 'deletions or symlinks'):
             sync.validate(self.site, self.base, ['omp'], self.report)
-        (self.site / 'skills/example/SKILL.md').symlink_to('/etc/hostname')
+        (self.site / 'agents/AGENTS.md').symlink_to('/etc/hostname')
         with self.assertRaisesRegex(RuntimeError, 'deletions or symlinks'):
+            sync.validate(self.site, self.base, ['omp'], self.report)
+
+    def test_rejects_skill_publication(self):
+        (self.site / 'skills').mkdir()
+        with self.assertRaisesRegex(RuntimeError, 'Skills must not be published'):
+            sync.validate(self.site, self.base, ['omp'], self.report)
+        (self.site / 'skills').rmdir()
+        with (self.site / 'index.html').open('a') as file:
+            file.write('<section id="skills"></section>')
+        with self.assertRaisesRegex(RuntimeError, 'Skills must not be published'):
             sync.validate(self.site, self.base, ['omp'], self.report)
 
     def test_rejects_history_loss(self):
@@ -498,10 +461,6 @@ class DailyUpdateTests(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, 'Historical'):
             sync.validate(self.site, self.base, ['omp'], self.report)
 
-    def test_rejects_broken_skill_link(self):
-        (self.site / 'main.js').write_text("const paths = {'example': 'skills/missing/SKILL.md'};")
-        with self.assertRaisesRegex(RuntimeError, 'Broken local skill'):
-            sync.validate(self.site, self.base, ['omp'], self.report)
 
     def test_rejects_private_paths(self):
         (self.site / 'agents/AGENTS.md').write_text('Use /home/operator/private-key')
@@ -560,8 +519,8 @@ class DailyUpdateTests(unittest.TestCase):
     def test_path_allowlist(self):
         for path in ('../index.html', '/index.html', 'skills/../private.md', 'skills/a/script.py', 'vercel.json'):
             self.assertFalse(sync.allowed(path), path)
-        self.assertTrue(sync.allowed('skills/example/references/guide.md'))
-        self.assertTrue(sync.allowed('skills/example/scripts/run.py'))
+        self.assertFalse(sync.allowed('skills/example/references/guide.md'))
+        self.assertFalse(sync.allowed('skills/example/scripts/run.py'))
 
 
 if __name__ == '__main__':

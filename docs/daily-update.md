@@ -12,7 +12,7 @@ Task completion alone is not proof of editorial success. The runner requires a r
 
 ## Sources
 
-OMP is the primary harness. Codex remains secondary. Read OMP's model roles and configured MCP names from its local configuration and the enabled Codex discovery source. OMP overrides take precedence, and disabled servers remain excluded. Configuration establishes names, not server capabilities or availability. Never export credentials, provider URLs, command arguments or environment values. OMP currently shares its skills directory and AGENTS.md with Codex; resolve those links rather than treating the directory name as the active harness. Capture all Markdown skill sources and the manual into a private run directory before editing. For skills already selected on the public site, also capture their supporting text scripts. Installed skills are candidates, not permission to publish private prompts. Preserve gated skills and intentional public selections.
+OMP is the primary harness. Codex remains secondary. Read OMP's model roles and configured MCP names from its local configuration and the enabled Codex discovery source. OMP overrides take precedence, and disabled servers remain excluded. Configuration establishes names, not server capabilities or availability. Never export credentials, provider URLs, command arguments or environment values. Skills are private: do not capture or publish skill files, names or lists. Capture the manual in the private run directory before editing.
 
 Supported script extensions are `.py`, `.sh`, `.js`, `.mjs`, `.cjs`, `.ts` and `.ps1`; other supporting file types require operator review.
 
@@ -30,7 +30,7 @@ Codex hooks come from its `hooks/list` API, queried with a temporary writable Co
 
 The collector also reads OMP's unexpired tool cache without starting servers. It accepts only entries whose normalized configuration hash matches and whose OMP version is supported by the collector (currently 18.12.0). Cache entries may be up to 30 days old and cannot prove the server's current availability or version. Unsupported OMP versions skip the cache until their normalization is verified; the offline probe remains available.
 
-The pipeline reads the live host configuration directly. The independent CLI backup service remains unchanged. Each immutable private snapshot has a content digest. Compare against the last verified snapshot, not the newest visible changelog date. On first run, reconcile OMP, CLI, MCPs, hooks, the manual and differing published skill copies. Newly introduced source keys are also reconciled against an existing checkpoint. Record other installed skills as the initial baseline without changing the existing public selection. Record changes as first observed on the run date; never fabricate adoption dates or rewrite historical entries.
+The pipeline reads the live host configuration directly. The independent CLI backup service remains unchanged. Each immutable private snapshot has a content digest. Compare against the last verified snapshot, not the newest visible changelog date. On first run, reconcile OMP, CLI, MCPs, hooks, the manual . Newly introduced source keys are also reconciled against an existing checkpoint. Record changes as first observed on the run date; never fabricate adoption dates or rewrite historical entries.
 
 The snapshot is private and checked for mutation after editing. Pending publication resumes verification without creating another MicroClaw task.
 
@@ -38,8 +38,8 @@ The snapshot is private and checked for mutation after editing. Pending publicat
 
 1. Acquire a process lock. Resume verification of an already-pushed run before starting another.
 2. Fetch the verified site origin and create a fresh isolated Jujutsu workspace. Never modify the operator's checkout.
-3. Capture source files and write a private structured input manifest. MicroClaw may edit only `index.html`, `main.js`, `agents/AGENTS.md`, Markdown under `skills/`, and supporting scripts under `scripts/` within selected public skills. It must return a structured report covering each changed source.
-4. Validate the report, changed paths, historical entries, skill links and public content. Run a secret scan. Reject incomplete reports, unplanned edits, symlinks, missing skill files and unexpected source-catalog loss.
+3. Capture source files and write a private structured input manifest. MicroClaw may edit only `index.html`, `main.js`, and `agents/AGENTS.md`. It must return a structured report covering each changed source.
+4. Validate the report, changed paths, historical entries and public content. Run a secret scan. Reject incomplete reports, unplanned edits, symlinks and unexpected source-catalog loss.
 5. Generate llms.txt and the OG image from the final site. Publish only after validation. Refuse a changed remote base rather than overwriting concurrent work.
 6. Save the pending commit and expected public file hashes before pushing. A failed or interrupted deployment is retried by verifying that same commit, without repeating the editorial step.
 7. Require a Ready Production deployment for the pushed commit in the configured Vercel project, the correct domain alias, and matching live bytes for every changed public artifact. Verify `index.html` at its canonical public URL `/`, because clean URLs redirect the file path. Only then advance the source checkpoint.

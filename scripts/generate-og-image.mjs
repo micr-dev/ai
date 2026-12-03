@@ -39,7 +39,7 @@ function fitNames(names, limit = 4) {
 
 const models = section("Models");
 const harnesses = section("Harnesses");
-const toolSections = ["Hooks", "MCPs", "CLI", "Code Review", "Skills", "Workspace"];
+const toolSections = ["Hooks", "MCPs", "CLI", "Code Review", "Workspace"];
 const toolNames = toolSections.flatMap((title) => section(title));
 const toolCount = toolNames.length;
 const lines = [
@@ -68,7 +68,7 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" v
     <text x="82" y="218" font-size="24" fill="#8b8b8b">the tools behind the work</text>
     <line x1="82" y1="270" x2="404" y2="270" stroke="#fff" stroke-width="2"/>
     <text x="82" y="340" font-size="27" font-weight="500">models → harnesses → tools</text>
-    <text x="82" y="380" font-size="23" fill="#8b8b8b">hooks, MCPs, CLI, skills, workspace</text>
+    <text x="82" y="380" font-size="23" fill="#8b8b8b">hooks, MCPs, CLI, workspace</text>
   </g>
   <line x1="536" y1="78" x2="536" y2="552" stroke="#242424" stroke-width="1"/>
   <g class="sans">
