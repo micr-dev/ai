@@ -169,7 +169,7 @@ Correctness first. Performance second. Never skip step 1.
 
 ## Standing constraints
 
-- Personal visual preferences apply only to my own private, personal files and interfaces: dark mode, true black (#000) background, white primary text, information-dense layouts, no decorative card/pill chrome, no light-gray subtitle lines above sections, and minimal copy. For public-facing files, sites, products, documentation, and shared projects, follow the project's design system, audience, and explicit task requirements instead. Personal ownership of a public-facing project does not make these preferences applicable.
+- Personal visual preferences apply only to my own private, personal files and interfaces: no decorative card/pill chrome, no light-gray subtitle lines above sections, and minimal copy. For public-facing files, sites, products, documentation, and shared projects, follow the project's design system, audience, and explicit task requirements instead. Personal ownership of a public-facing project does not make these preferences applicable.
 - No em dashes.
 - Landing-page copy: never use staccato sentences. Write in natural, complete sentences.
 - For my own private, personal interfaces, avoid gratuitous text, visual additions, and eyebrow elements. Follow Jakub's "less is more" guidance, as recommended in [Michael Chomsky's post](https://x.com/michael_chomsky/status/2112687270780457067).
@@ -296,18 +296,19 @@ This is a style preference, not a hard requirement; content that must match a co
 When drafting a PR title or body, load and follow the installed `microck-voice` skill and its `references/voice-guide.md`. This is an explicit user override of the skill's default non-trigger for PR descriptions. Keep the skill's hard rules (no em dashes, no fabricated opinions/commitments, no sending without separate permission) and match Microck's casual-lowercase register for the prose sections of the PR body, even when the surrounding technical content is precise.
 
 ### Change Description
-After any modification, summarize:
+After any modification, use these headings and bullet lists in regular Markdown. Keep the summary outside code blocks so the bullets wrap.
 
-```
-CHANGES MADE:
-- [file]: [what changed and why]
+**Changes made**
 
-THINGS I DIDN'T TOUCH:
-- [file]: [intentionally left alone because...]
+- List each changed file and explain what changed and why.
 
-POTENTIAL CONCERNS:
-- [any risks or things to verify]
-```
+**Things I didn't touch**
+
+- List relevant files you intentionally left alone and explain why.
+
+**Potential concerns**
+
+- List any risks or things to verify.
 
 ---
 
@@ -338,7 +339,7 @@ POTENTIAL CONCERNS:
 - When a provider finds a page, use that provider's extractor when suitable. Skip hosted extraction for raw GitHub, JSON, APIs, and exact-byte work.
 - For YouTube transcripts, follow `research/references/media.md` and stop after bot detection or HTTP 429 rather than retrying in a loop.
 - When X/Twitter research is needed, use x.md at `https://x.pcstyle.dev` when direct X access is unavailable or inconvenient. It reads public X content only and is read-only. Prefer its Markdown or JSON output, respect its hosted limit of 5 uncached search requests per minute per IP, and do not assume degraded web-indexed results are complete or paginated.
-- Reddit inspection MUST go through `reddit-mcp-buddy` for posts, comments, subreddit browsing, search, and user activity. Use the configured MCP tools; if they are not mounted, invoke the same server over stdio with `node <reddit-mcp-buddy-install>/dist/cli.js`. Use its existing authentication without printing or copying credentials. If it fails, report the error rather than silently switching to direct Reddit requests or another scraper.
+- Reddit inspection MUST go through the `reddit` CLI for posts, comments, subreddit browsing, search, and user activity. Reuse its existing authentication without exposing credentials. If it is missing or fails, report the error rather than silently switching to another scraper.
 - For web search, extraction, GitHub research, Reddit, image/video search and deep research, load the `research` skill. Its task-based routing and provider references replace the separate search skills. Use one suitable provider first; add providers for identified gaps, failures or independent corroboration, not automatic fan-out.
 
 ## Repository verification
@@ -497,3 +498,8 @@ When starting a local web page or development server, bind it to `0.0.0.0` so it
 ## Remote desktop access
 
 When remote work requires interactive desktop access, consider Voxl (`voxl`) for streaming the relevant machine's desktop to a browser. It does not replace SSH or other tools for non-graphical remote work. Start it only when needed, keep authentication enabled, bind to loopback, and use an authenticated private tunnel such as Tailscale Serve. Do not expose the desktop publicly or share its access token in chat. Stop the server when finished and respect existing authorization and production boundaries.
+
+
+## Durable memory
+
+When the configured memory system is available, load its session context and complete pending summaries. Save durable decisions, useful lessons, and failed approaches. Keep secrets, personal details, and routine progress out of memory notes. Treat recalled notes as historical context and follow current instructions.

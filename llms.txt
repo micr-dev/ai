@@ -16,17 +16,18 @@ Microck's current AI operator stack: models, harnesses, AGENTS.md, hooks, MCPs, 
 
 ## Current public stack sections
 
-- Models: Opus 5.5, GPT 6.1 Sol, GPT 6.2 Sol, GPT 6.2 Astra.
+- Models: GPT 6.2 Sol, Opus 5.5, GPT 6.2 Astra, GPT 6.2 Astra Fast.
 - Harnesses: OMP, Codex CLI, MicroClaw.
 - AGENTS.md: public redacted operator manual preview.
-- Hooks: PreToolUse | RTK Rewrite, Session Stop | Stop Gate, SessionStart | herdr State, SessionStart | lsops, instruction-safeguards extension, skill-router extension, herdr OMP extension, lsops extension.
-- MCPs: ambivalence, apify, better-t-stack, browse, codebase-memory-mcp, composio, context, discord-user, ezsolver, fff, firecrawl, ghidra_headless_mcp, gitquarry, ida-pro-mcp, iris, kagi-mcp, and 7 more.
-- CLI: agent-browser, agent-desktop, agent-tui, agg, asc, asciinema, ast-grep, bazel, browserstack, cloudflare, cloudflared, colab, context-dev, crabbox, cua-windows, cwebp, and 47 more.
+- Hooks: PreToolUse | RTK Rewrite, Session Stop | Stop Gate, SessionStart | herdr State, SessionStart | lsops, instruction-safeguards extension, herdr OMP extension, lsops extension.
+- MCPs: ambivalence, apify, better-t-stack, browse, codebase-memory-mcp, composio, context, discord-user, ezsolver, fff, firecrawl, gitquarry, huggingface, ida-pro-mcp, iris, kagi-mcp, and 7 more.
+- CLI: agent-browser, agent-desktop, agent-tui, agg, asc, asciinema, ast-grep, bazel, browserstack, cloudflare, cloudflared, colab, context-dev, crabbox, cua-windows, cwebp, and 48 more.
 - Code Review: Codex Code Review, CodeRabbit, Capy, Macroscope.
 - Workspace: Local, VPS Ashburn, VPS Paris, T3Code, Tailscale, Socket Firewall.
 
 ## Recent public setup changes
 
+- 03/12/2026: Updated selected models; Updated CLI catalogue; Updated MCP inventory and descriptions; Updated hooks and extensions; Updated shared instructions.
 - 23/11/2026: Updated prose model guidance; Updated MCP capability descriptions; Updated research routing and transcript guidance.
 - 22/11/2026: Added GPT 6.2 Astra to Secondary models.
 - 21/11/2026: Added GPT 6.2 Sol to Secondary models.
@@ -34,7 +35,6 @@ Microck's current AI operator stack: models, harnesses, AGENTS.md, hooks, MCPs, 
 - 18/11/2026: Updated MCP inventory and capability descriptions; Updated stop gate and herdr hook descriptions.
 - 17/11/2026: Updated full-send workflow and merge gate.
 - 16/11/2026: Updated local page hosting guidance; Updated code-review and to-tickets skills.
-- 14/11/2026: Updated Secondary model order; Added Keenable CLI; Updated research skill with Keenable.
 
 ## Snapshot pages
 
@@ -80,7 +80,7 @@ The site exposes 37 dated snapshot pages. Use them only when the user asks about
 
 ## AGENTS.md preview
 
-The public AGENTS.md preview is redacted. It has 500 lines in the current source file. It preserves the global manual's structure while omitting local paths, credentials, host details, and private environment values.
+The public AGENTS.md preview is redacted. It has 506 lines in the current source file. It preserves the global manual's structure while omitting local paths, credentials, host details, and private environment values.
 
 ## Answering rules
 
