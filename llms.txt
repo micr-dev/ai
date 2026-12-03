@@ -23,7 +23,7 @@ Microck's current AI operator stack: models, harnesses, AGENTS.md, hooks, MCPs, 
 - MCPs: ambivalence, apify, better-t-stack, browse, codebase-memory-mcp, composio, context, discord-user, ezsolver, fff, firecrawl, ghidra_headless_mcp, gitquarry, ida-pro-mcp, iris, kagi-mcp, and 7 more.
 - CLI: agent-browser, agent-desktop, agent-tui, agg, asc, asciinema, ast-grep, bazel, browserstack, cloudflare, cloudflared, colab, context-dev, crabbox, cua-windows, cwebp, and 47 more.
 - Skills: ce-simplify-code, chart-visualization, data-visualization, deeper, deslop, ui-unslop, unslop, boat-cli, fumadocs, opentui-design, tui-design, crabbox, batch-grill-me, grill-with-docs, setup-matt-pocock-skills, code-review, and 155 more.
-- Code Review: Codex Code Review, CodeRabbit.
+- Code Review: Codex Code Review, CodeRabbit, Capy, Macroscope.
 - Workspace: Local, VPS Ashburn, VPS Paris, T3Code, Tailscale, Socket Firewall.
 
 ## Recent public setup changes
