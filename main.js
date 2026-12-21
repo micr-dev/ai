@@ -152,9 +152,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
       group.querySelectorAll('.change-entry').forEach(entry => {
         const title = entry.querySelector('.change-title')?.textContent?.trim() || '';
+        // Entry ids never contain spaces; older entries separate targets with spaces.
         const targets = (entry.getAttribute('data-targets') || '')
-          .split(',')
-          .map(target => target.trim())
+          .split(/[\s,]+/)
           .filter(Boolean);
 
         targets.forEach(target => {
@@ -225,10 +225,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const record = {
       category: event.category,
       element,
-      end: null,
       generated: true,
       name,
-      start: null,
+      spans: [],
       target: event.target,
     };
     recordsByTarget.set(event.target, record);
@@ -248,10 +247,9 @@ document.addEventListener('DOMContentLoaded', () => {
       const record = {
         category,
         element,
-        end: null,
         generated: false,
         name: getSnapshotEntryName(element),
-        start: null,
+        spans: [],
         target: element.id,
       };
       recordsByTarget.set(element.id, record);
@@ -269,6 +267,19 @@ document.addEventListener('DOMContentLoaded', () => {
       )) || null;
     };
 
+    // Each record lists the periods it existed: { start, end } with null meaning
+    // "since the beginning" or "still present". Events arrive in date order, so an
+    // addition opens a period only when none is open, and a removal closes the open one.
+    const openSpan = (record, dateValue) => {
+      const last = record.spans.at(-1);
+      if (!last || last.end !== null) record.spans.push({ start: dateValue, end: null });
+    };
+    const closeSpan = (record, dateValue, startIfNone = null) => {
+      const last = record.spans.at(-1);
+      if (!last) record.spans.push({ start: startIfNone, end: dateValue });
+      else if (last.end === null) last.end = dateValue;
+    };
+
     const events = getSnapshotEvents();
     const eventDates = Array.from(new Set(events.map(event => event.dateValue)));
     events.forEach(event => {
@@ -279,22 +290,22 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!record) return;
 
       if (event.action === 'Added') {
-        record.start = record.start === null ? event.dateValue : Math.min(record.start, event.dateValue);
+        openSpan(record, event.dateValue);
       } else {
         // A removal proves the item existed immediately before this change,
         // but not that it existed for the entire timeline. When the changelog
         // has no earlier addition, expose it only from the preceding snapshot.
-        if (!existingRecord && record.start === null) {
-          record.start = eventDates.filter(dateValue => dateValue < event.dateValue).at(-1) ?? null;
-        }
-        record.end = record.end === null ? event.dateValue : Math.min(record.end, event.dateValue);
+        const start = existingRecord
+          ? null
+          : eventDates.filter(dateValue => dateValue < event.dateValue).at(-1) ?? null;
+        closeSpan(record, event.dateValue, start);
       }
     });
 
     events.forEach(event => {
       if (event.action === 'Replaced') {
         const replacement = findRecord(event);
-        if (replacement && replacement.start === null) replacement.start = event.dateValue;
+        if (replacement && replacement.spans.length === 0) openSpan(replacement, event.dateValue);
 
         const predecessorName = event.title.match(/^Replaced (.+?) with /)?.[1];
         if (!predecessorName) return;
@@ -310,14 +321,14 @@ document.addEventListener('DOMContentLoaded', () => {
             predecessor.element.querySelector('.entry-name').textContent = predecessorName;
           }
         }
-        if (predecessor) predecessor.end = event.dateValue;
+        if (predecessor) closeSpan(predecessor, event.dateValue);
       }
 
       const versionUpdate = event.title.match(/^Updated (.+?) to ([\d.]+)$/i);
       if (!versionUpdate) return;
 
       const updatedRecord = findRecord(event);
-      if (updatedRecord && updatedRecord.start === null) updatedRecord.start = event.dateValue;
+      if (updatedRecord && updatedRecord.spans.length === 0) openSpan(updatedRecord, event.dateValue);
 
       const baseName = normalizeSnapshotName(versionUpdate[1]);
       const updatedCategory = event.category || updatedRecord?.category;
@@ -325,7 +336,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (record === updatedRecord || record.category !== updatedCategory) return;
         const versionSuffix = normalizeSnapshotName(record.name).slice(baseName.length);
         if (normalizeSnapshotName(record.name).startsWith(baseName) && /^\d+$/.test(versionSuffix)) {
-          record.end = record.end === null ? event.dateValue : Math.min(record.end, event.dateValue);
+          closeSpan(record, event.dateValue);
         }
       });
     });
@@ -355,10 +366,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
       snapshotRecords.forEach(record => {
         const isCurrentView = snapshotValue === null;
-        const existedAtSnapshot = (
-          (record.start === null || record.start <= snapshotValue)
-          && (record.end === null || snapshotValue < record.end)
-        );
+        // A record with no recorded period has been present throughout.
+        const existedAtSnapshot = record.spans.length === 0 || record.spans.some(span => (
+          (span.start === null || span.start <= snapshotValue)
+          && (span.end === null || snapshotValue < span.end)
+        ));
         const isVisible = isCurrentView ? !record.generated : existedAtSnapshot;
         record.element.classList.toggle('snapshot-hidden', !isVisible);
       });
@@ -1296,7 +1308,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const targetsString = entry.getAttribute('data-targets');
       if (!targetsString) return;
       
-      const targets = targetsString.split(',').map(target => target.trim()).filter(Boolean);
+      const targets = targetsString.split(/[\s,]+/).filter(Boolean);
       targets.forEach(targetId => {
         const stackElement = document.getElementById(targetId);
         if (stackElement) {
@@ -1309,7 +1321,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const targetsString = entry.getAttribute('data-targets');
       if (!targetsString) return;
       
-      const targets = targetsString.split(',').map(target => target.trim()).filter(Boolean);
+      const targets = targetsString.split(/[\s,]+/).filter(Boolean);
       targets.forEach(targetId => {
         const stackElement = document.getElementById(targetId);
         if (stackElement) {
