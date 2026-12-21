@@ -17,7 +17,7 @@ Microck's current AI operator stack: models, harnesses, AGENTS.md, hooks, MCPs, 
 ## Current public stack sections
 
 - Models: gpt-6.3-astra, gemini-4-neon, claude-5.5-opus, mistral-vibe-relay/deepseek-v4-1-flash.
-- Harnesses: OMP, Codex CLI, MicroClaw.
+- Harnesses: Codex CLI, Claude Code, OpenCode, Antigravity, MicroClaw.
 - AGENTS.md: public redacted operator manual preview.
 - Hooks: canonfig-shield | Codex PreToolUse, before-tool-shell-guard | Codex PreToolUse, before-tool-write-guard | Codex PreToolUse, before-tool-read-guard | Codex PreToolUse, before-tool-web-guard | Codex PreToolUse, before-tool-mcp-guard | Codex PreToolUse, after-tool-edit-checks | Codex PostToolUse, after-tool-shell-checks | Codex PostToolUse, tool-limpet | Codex PostToolUse, session-start-context | Codex SessionStart, lsops-context | Codex SessionStart, prompt-submit-routing | Codex UserPromptSubmit, prompt-limpet | Codex UserPromptSubmit, stop-hygiene | Codex Stop, stop-limpet | Codex Stop, canonfig | OMP extension.
 - MCPs: ambivalence, apify, browse, codebase-memory-mcp, composio, context, discord-user, ezsolver, fff, firecrawl, gitquarry, huggingface, ida-pro-mcp, iris, kagi-mcp, octen, and 7 more.
@@ -27,7 +27,7 @@ Microck's current AI operator stack: models, harnesses, AGENTS.md, hooks, MCPs, 
 
 ## Recent public setup changes
 
-- 21/12/2026: Updated Astra, Neon, Opus and DeepSeek models; Updated CLI catalogue; Updated MCP inventory and descriptions; Updated Codex hooks and OMP extension; Updated shared instructions.
+- 21/12/2026: Removed OMP Harness; Added Claude Code Harness; Added OpenCode Harness; Added Antigravity Harness; Moved Codex CLI to Primary Harnesses; Updated Astra, Neon, Opus and DeepSeek models; and 4 more.
 - 11/12/2026: Updated Local machine specifications; Added MacBook Workspace; Added Raft Workspace; Added Homelab Workspace.
 - 03/12/2026: Updated selected models; Updated CLI catalogue; Updated MCP inventory and descriptions; Updated hooks and extensions; Updated shared instructions.
 - 23/11/2026: Updated prose model guidance; Updated MCP capability descriptions; Updated research routing and transcript guidance.

@@ -78,6 +78,11 @@
             <div class="change-group" data-group="21/12/2026">
               <div class="change-date font-karla">21/12/2026</div>
               <div class="change-entries">
+                <div class="change-entry" data-targets="omp"><h3 class="change-title">Removed OMP Harness</h3></div>
+                <div class="change-entry" data-targets="claude-code"><h3 class="change-title">Added Claude Code Harness</h3></div>
+                <div class="change-entry" data-targets="opencode"><h3 class="change-title">Added OpenCode Harness</h3></div>
+                <div class="change-entry" data-targets="antigravity"><h3 class="change-title">Added Antigravity Harness</h3></div>
+                <div class="change-entry" data-targets="codex-cli"><h3 class="change-title">Moved Codex CLI to Primary Harnesses</h3></div>
                 <div class="change-entry" data-targets="models"><h3 class="change-title">Updated Astra, Neon, Opus and DeepSeek models</h3></div>
                 <div class="change-entry" data-targets="cli-tools"><h3 class="change-title">Updated CLI catalogue</h3></div>
                 <div class="change-entry" data-targets="mcps"><h3 class="change-title">Updated MCP inventory and descriptions</h3></div>
@@ -2603,34 +2608,41 @@
         <!-- SECTION: HARNESSES -->
         <section class="stack-section" id="harnesses">
           <h2 class="section-heading">Harnesses</h2>
-          
           <div class="role-grid">
-            <!-- Primary Left Column (60% Width) -->
             <div class="role-column">
               <span class="role-label font-karla">Primary</span>
-              
-
-              <div class="stack-entry" id="omp">
-                <div class="entry-header">
-                  <span class="entry-logo" aria-hidden="true"><img src="assets/logos/omp.svg" alt=""></span>
-                  <span class="entry-name">OMP</span>
-                </div>
-                <p class="entry-description">Primary terminal harness for code edits, tool execution, and orchestration.</p>
-              </div>
-
-            </div>
-            
-            <!-- Secondary Right Column (40% Width) -->
-            <div class="role-column">
-              <span class="role-label font-karla">Secondary</span>
               <div class="stack-entry" id="codex-cli">
                 <div class="entry-header">
                   <span class="entry-logo" aria-hidden="true"><img src="assets/logos/codex.svg" alt=""></span>
                   <span class="entry-name">Codex CLI</span>
                 </div>
-                <p class="entry-description">Secondary terminal harness for code edits, tool execution, browser checks, and sub-agent orchestration.</p>
+                <p class="entry-description">Primary terminal harness for code edits, tool execution, browser checks, and sub-agent orchestration.</p>
               </div>
-              
+
+              <div class="stack-entry" id="claude-code">
+                <div class="entry-header">
+                  <span class="entry-logo" aria-hidden="true"><img src="assets/logos/claude-code.svg" alt=""></span><span class="entry-name">Claude Code</span>
+                </div>
+                <p class="entry-description">Anthropic's terminal coding agent.</p>
+              </div>
+
+            </div>
+            <div class="role-column">
+              <span class="role-label font-karla">Secondary</span>
+              <div class="stack-entry" id="opencode">
+                <div class="entry-header">
+                  <span class="entry-name">OpenCode</span>
+                </div>
+                <p class="entry-description">Open source terminal coding agent.</p>
+              </div>
+
+              <div class="stack-entry" id="antigravity">
+                <div class="entry-header">
+                  <span class="entry-logo" aria-hidden="true"><img src="assets/logos/antigravity.png" alt=""></span><span class="entry-name">Antigravity</span>
+                </div>
+                <p class="entry-description">Google's agentic development platform.</p>
+              </div>
+
               <div class="stack-entry" id="microclaw">
                 <div class="entry-header">
                   <span class="entry-logo" aria-hidden="true"><img src="assets/logos/nanoclaw.png" alt=""></span>
@@ -2638,7 +2650,6 @@
                 </div>
                 <p class="entry-description">My NanoClaw fork for a personal Discord assistant with persistent memory, scheduled tasks, and local tools.</p>
               </div>
-
 
             </div>
           </div>
