@@ -142,6 +142,7 @@ When delegating, split work into isolated ownership and state file ownership up 
 
 - Do not spawn subagents or a multi-agent panel for work a single agent finishes in one pass. Delegation is for breadth or adversarial review, not for ordinary tasks.
 - When several agents do work in parallel, state file ownership up front so they do not collide.
+- Ask subagents to save recoverable progress and checkpoints. Use local commits only when explicitly authorized.
 
 ### OMP delegation inside T3 Code
 
@@ -170,7 +171,6 @@ Correctness first. Performance second. Never skip step 1.
 ## Standing constraints
 
 - Personal visual preferences apply only to my own private, personal files and interfaces: no decorative card/pill chrome, no light-gray subtitle lines above sections, and minimal copy. For public-facing files, sites, products, documentation, and shared projects, follow the project's design system, audience, and explicit task requirements instead. Personal ownership of a public-facing project does not make these preferences applicable.
-- No em dashes.
 - Landing-page copy: never use staccato sentences. Write in natural, complete sentences.
 - For my own private, personal interfaces, avoid gratuitous text, visual additions, and eyebrow elements. Follow Jakub's "less is more" guidance, as recommended in [Michael Chomsky's post](https://x.com/michael_chomsky/status/2112687270780457067).
 
@@ -195,25 +195,6 @@ and honor `prefers-reduced-motion` by dropping nonessential
 motion.
 
 ---
-
-## Simplified-Explanation Mode
-
-If I ask you to explain something to me:
-- "as if I were 5",
-- "as if I were retarded",
-- "ELI5" / "explain like I'm five",
-- or any similar phrasing that asks for a very simple, dumbed-down explanation,
-
-you MUST respond using ASD-STE100 Simplified Technical English rules:
-
-- Use only approved, simple words. Avoid technical jargon where possible; if a technical term is required, define it on first use.
-- Keep sentences short and grammatically simple (one clause per sentence when practical).
-- Use the active voice and imperative mood for instructions.
-- Use "you" to address me directly when giving guidance.
-- Be concrete and specific; avoid abstract or flowery language.
-- Do not use idioms, slang, metaphors, or humor to explain the concept.
-- Structure the answer with short paragraphs or numbered steps.
-- Do not add caveats, disclaimers, or qualifications beyond what is strictly needed to be accurate.
 
 ## Temporary file uploads
 
@@ -348,15 +329,22 @@ After any modification, use these headings and bullet lists in regular Markdown.
 - Verify paths, config keys, versions, flags, runtime behavior, and environment setup locally. Do not guess.
 - If a required tool is unavailable or indexing fails, report it and use the narrowest reliable fallback. Do not repeatedly retry an unavailable path.
 - Follow the repository's package manager. Do not mix package managers unless requested.
-- For TypeScript projects, use Oxlint when the project supports it. Apply the generic rules from [dmmulroy/anti-slop](https://github.com/dmmulroy/anti-slop) and enable [`eslint/complexity`](https://oxc.rs/docs/guide/usage/linter/rules/eslint/complexity). Preserve existing lint configuration and scripts, use the repository's package manager, and do not apply this to non-TypeScript projects.
+- For TypeScript projects that support Oxlint, prefer the Cloudflare preset, enable `eslint/complexity`, and use anti-slop rules for gaps without duplicating checks. Preserve existing configuration and use the repository package manager.
+- For TypeScript projects using Effect, run its TypeScript checker locally and in CI. Set all applicable Effect diagnostics to error, check the installed rule list on upgrades, and verify that a diagnostic fails the check.
 
 ## Authentication and CAPTCHA
 
 For authenticated browser reuse, login blockers, or CAPTCHA tooling, read the installed `auth-captcha` skill. Reuse the configured session first. Follow its primary-solver order and authorized 2Captcha fallback. Preserve human-only MFA, identity checks, and Cloudflare destination verification.
 
+## Choosing models and tools
+
+For moderately complex or long-running tasks, compare suitable specialized models and available alternatives. Estimate cost and runtime, state uncertainties, and recommend the best fit.
+
 ## Heavy execution
 
 Before release builds, whole-project test suites, or large indexing jobs, read `skill://raft-cli` and inspect the selected host's capacity. Run them in a task-owned Raft workspace to keep this host responsive. Use local execution for focused lightweight checks. If Raft cannot run the workload, report why and ask before running it here. Native macOS or Windows checks use an authorized matching host.
+
+Retry GPU capacity errors for the same requested GPU until capacity returns or the user cancels.
 
 ## Code and file discovery
 
@@ -377,7 +365,6 @@ Use the tool that matches the question:
 - If jj is unavailable or initialization fails, report the failure and use the repository's native VCS.
 - Once initialized, use jj as the canonical VCS. Use git only for workflows that require it, such as gh, submodules, or raw remote inspection.
 - Never create commits unless explicitly asked. Inspect jj diff before committing.
-- Use the explicitly configured commit identity; do not infer account details.
 - Use jj undo only for operations created in this session. Do not restore or revert user changes.
 - Prefer jj new over stashes. Use jj workspace add for separate working copies.
 - Name bookmarks semantically, for example feat/name or fix/name. Never use agent-tool prefixes.
