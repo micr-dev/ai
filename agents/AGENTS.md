@@ -142,7 +142,7 @@ When delegating, split work into isolated ownership and state file ownership up 
 
 - Do not spawn subagents or a multi-agent panel for work a single agent finishes in one pass. Delegation is for breadth or adversarial review, not for ordinary tasks.
 - When several agents do work in parallel, state file ownership up front so they do not collide.
-- Ask subagents to save recoverable progress and checkpoints. Use local commits only when explicitly authorized.
+- Ask subagents to save progress in a workspace you can recover if they lose their connection or run out of quota. For longer tasks, have them record checkpoints as they go, using local commits when explicitly authorized.
 
 ### OMP delegation inside T3 Code
 
@@ -274,7 +274,7 @@ When writing prose (comments, commit messages, PR descriptions, docs, user-facin
 This is a style preference, not a hard requirement; content that must match a codebase's existing voice (error messages, UI copy) follows that voice. Source: Austin Wallace, [https://x.com/austeane/status/2078367367210643865](https://x.com/austeane/status/2078367367210643865).
 
 ### PR Descriptions
-When drafting a PR title or body, load and follow the installed `microck-voice` skill and its `references/voice-guide.md`. This is an explicit user override of the skill's default non-trigger for PR descriptions. Keep the skill's hard rules (no em dashes, no fabricated opinions/commitments, no sending without separate permission) and match Microck's casual-lowercase register for the prose sections of the PR body, even when the surrounding technical content is precise.
+When drafting a PR title or body, load and follow the `microck-voice` skill, starting with its `references/voice-guide.md`. This is an explicit user override of the skill's default non-trigger for PR descriptions. Keep the skill's hard rules (no em dashes, no fabricated opinions/commitments, no sending without separate permission) and match Microck's casual-lowercase register for the prose sections of the PR body, even when the surrounding technical content is precise.
 
 ### Change Description
 After any modification, use these headings and bullet lists in regular Markdown. Keep the summary outside code blocks so the bullets wrap.
@@ -316,12 +316,12 @@ After any modification, use these headings and bullet lists in regular Markdown.
 - Search before asserting uncertain external facts, APIs, versions, limits, prices, security claims, or current behavior.
 - Prefer primary sources. Never invent citations or links.
 - Use one authoritative source for low-risk facts. For high-impact, current, disputed, or implementation-driving claims, use independent research lanes and reconcile disagreements.
-- The agent may choose deep research when requested or when the task warrants sustained multi-source investigation, without another permission prompt. Follow `research/references/deep-research.md` for selection criteria, bounded scope and spending limits; respect explicit requests for speed or no deep research.
+- The agent may choose deep research when requested or when the task warrants sustained multi-source investigation, without another permission prompt. Follow the `micr-research` deep-research reference for selection criteria, bounded scope and spending limits; respect explicit requests for speed or no deep research.
 - When a provider finds a page, use that provider's extractor when suitable. Skip hosted extraction for raw GitHub, JSON, APIs, and exact-byte work.
-- For YouTube transcripts, follow `research/references/media.md` and stop after bot detection or HTTP 429 rather than retrying in a loop.
-- When X/Twitter research is needed, use x.md at `https://x.pcstyle.dev` when direct X access is unavailable or inconvenient. It reads public X content only and is read-only. Prefer its Markdown or JSON output, respect its hosted limit of 5 uncached search requests per minute per IP, and do not assume degraded web-indexed results are complete or paginated.
-- Reddit inspection MUST go through the `reddit` CLI for posts, comments, subreddit browsing, search, and user activity. Reuse its existing authentication without exposing credentials. If it is missing or fails, report the error rather than silently switching to another scraper.
-- For web search, extraction, GitHub research, Reddit, image/video search and deep research, load the `research` skill. Its task-based routing and provider references replace the separate search skills. Use one suitable provider first; add providers for identified gaps, failures or independent corroboration, not automatic fan-out.
+- For YouTube transcripts, follow the `micr-research` media reference and stop after bot detection or HTTP 429 rather than retrying in a loop.
+- For X/Twitter posts, profiles, or searches, load `micr-research` and follow its x.md reference. Use the x.md reader when direct X access is unavailable or inconvenient, and `x-cli` (`x`) or `xurl` only when requested. It reads public X content only and is read-only; respect its hosted limit of 5 uncached search requests per minute per IP, and do not assume degraded web-indexed results are complete or paginated.
+- Reddit inspection MUST go through the `reddit` CLI for posts, comments, subreddit browsing, search, and user activity. Reuse its existing auth and source configuration without printing or copying credentials. If it is missing or fails, report the gap or error rather than silently switching to direct Reddit requests or another scraper.
+- For web search, extraction, GitHub research, Reddit, X/Twitter, Hugging Face Hub, image/video search, and deep or ultra research, load the `micr-research` skill. Its task-based routing and provider references replace the separate search skills. Use one suitable provider first; add providers for identified gaps, failures or independent corroboration, not automatic fan-out.
 
 ## Repository verification
 
@@ -329,8 +329,8 @@ After any modification, use these headings and bullet lists in regular Markdown.
 - Verify paths, config keys, versions, flags, runtime behavior, and environment setup locally. Do not guess.
 - If a required tool is unavailable or indexing fails, report it and use the narrowest reliable fallback. Do not repeatedly retry an unavailable path.
 - Follow the repository's package manager. Do not mix package managers unless requested.
-- For TypeScript projects that support Oxlint, prefer the Cloudflare preset, enable `eslint/complexity`, and use anti-slop rules for gaps without duplicating checks. Preserve existing configuration and use the repository package manager.
-- For TypeScript projects using Effect, run its TypeScript checker locally and in CI. Set all applicable Effect diagnostics to error, check the installed rule list on upgrades, and verify that a diagnostic fails the check.
+- For TypeScript projects that support Oxlint, prefer [`@cloudflare/oxlint-config`](https://github.com/cloudflare/oxlint-config) and enable [`eslint/complexity`](https://oxc.rs/docs/guide/usage/linter/rules/eslint/complexity). Use [dmmulroy/anti-slop](https://github.com/dmmulroy/anti-slop) for generic rules the preset does not cover. Avoid duplicate checks. Preserve existing lint configuration and scripts, use the repository's package manager, and keep this guidance scoped to TypeScript.
+- In TypeScript projects that use Effect, run [`@effect/tsgo`](https://github.com/Effect-TS/tsgo) in local checks and CI. Set every applicable Effect diagnostic to `"error"` in the `@effect/language-service` plugin's `diagnosticSeverity` map, including suggestions and rules disabled by default. Check the installed version's rule list on upgrades. The `strict` preset alone skips disabled rules. Verify that an Effect diagnostic fails the check.
 
 ## Authentication and CAPTCHA
 
@@ -338,13 +338,15 @@ For authenticated browser reuse, login blockers, or CAPTCHA tooling, read the in
 
 ## Choosing models and tools
 
-For moderately complex or long-running tasks, compare suitable specialized models and available alternatives. Estimate cost and runtime, state uncertainties, and recommend the best fit.
+For moderately complex or long-running tasks, search Hugging Face for specialized models that could outperform you, an existing non-model tool, or a custom solution. For promising candidates, check whether the workload fits an available Google Colab GPU and estimate the full task cost using expected runtime and current rates. Briefly compare the options on cost, accuracy, output quality, and total time including setup. State key uncertainties and recommend the best fit.
 
 ## Heavy execution
 
 Before release builds, whole-project test suites, or large indexing jobs, read `skill://raft-cli` and inspect the selected host's capacity. Run them in a task-owned Raft workspace to keep this host responsive. Use local execution for focused lightweight checks. If Raft cannot run the workload, report why and ask before running it here. Native macOS or Windows checks use an authorized matching host.
 
-Retry GPU capacity errors for the same requested GPU until capacity returns or the user cancels.
+If an L4 GPU request returns `Service Unavailable`, wait and retry the same request. Keep waiting and retrying while that error persists.
+
+If Google Colab reports no available GPU capacity, wait and retry the same GPU request until capacity becomes available or the user cancels. Only retry capacity errors under this rule.
 
 ## Code and file discovery
 
@@ -470,9 +472,25 @@ ALWAYS prefer MCP graph tools over grep/glob/file-search for code discovery.
 - Read source: `get_code_snippet(qualified_name="pkg/orders.OrderHandler")`
 <!-- codebase-memory-mcp:end -->
 
+## Web request user agent
+
+For web requests, use the configured default user agent. It can affect bot detection, so switch to a regular user agent if it causes problems.
+
 ## Local page hosting
 
 When starting a local web page or development server, bind it to `0.0.0.0` so it can be reached from other devices. Give me the page's Tailscale URL, using the machine's Tailscale DNS name and the server port. If Tailscale access or a usable DNS name is unavailable, say so rather than inventing a URL.
+
+## Mail access
+
+Use the `purelymail-mail` MCP for mail. Find messages with `list_emails_metadata` and read them with `get_emails_content`; pass `mark_as_read: false` for read-only work.
+
+Project addresses on a project's own domain forward to the matching project mailbox, so use that address to find relevant mail. When a new Cloudflare Email Routing destination needs verification, find the message and give the link to the owner to complete the human check.
+
+Search Console and Bing Webmaster Tools use one shared master login for every project. Add each new domain as a Domain property, add the verification TXT record with the domain's DNS provider, then verify and submit the sitemap. For Bing, re-run the import from Google Search Console. Sign-in from automated browsers is blocked, so the owner completes that step when a session signs out.
+
+## macOS signing
+
+Release signing on macOS uses a Developer ID Application certificate. Keep the private key and passwords in protected storage, copy them into a task-owned temporary keychain only while signing, and delete that keychain afterwards. Notarize with an App Store Connect API key. Never print or copy passwords into logs, chat or repositories.
 
 ## GitHub Codespaces usage
 
@@ -487,6 +505,17 @@ When starting a local web page or development server, bind it to `0.0.0.0` so it
 When remote work requires interactive desktop access, consider Voxl (`voxl`) for streaming the relevant machine's desktop to a browser. It does not replace SSH or other tools for non-graphical remote work. Start it only when needed, keep authentication enabled, bind to loopback, and use an authenticated private tunnel such as Tailscale Serve. Do not expose the desktop publicly or share its access token in chat. Stop the server when finished and respect existing authorization and production boundaries.
 
 
-## Durable memory
+## OptMem
 
-When the configured memory system is available, load its session context and complete pending summaries. Save durable decisions, useful lessons, and failed approaches. Keep secrets, personal details, and routine progress out of memory notes. Treat recalled notes as historical context and follow current instructions.
+Every harness and project uses the same `memo` memory CLI. The Linux source host and Windows share one memory store, which Windows reaches over SSH. The Mac's memory is private: it stays on the Mac, and its notes must never be copied to the shared memory or another machine.
+
+The session-start hook runs `memo wake` for top-level sessions. If no wake text is in context, run it yourself. If it says "Cannot wake", do every compression it asks for, then run wake again. For any other failure, report it; never create another store.
+
+- Wake shows old notes only as short summaries. Before work on a project or tool, run `memo recall "<name>"`.
+- Before finishing a task, save what will still matter in a month with `memo note "<project>: <one line>"`: a decision, a lesson, a failed approach or a preference of mine. One note per lesson. Do not save progress, status, release hashes, dates, secrets or client-confidential data.
+- When `note` prints a pending compression, do that `nap` before moving on. Keep every project named in the notes it covers.
+- Subagents skip OptMem.
+
+## Canonfig Shield
+
+Install skills, MCP servers and native plugins through `canonfig shield install -- <original command>`. Never install into harness configuration folders. Edit global instructions in the canonfig global instructions file. Author skills under the canonfig skills directory, documents in the matching category, and MCP entries in the canonfig configuration. Run `canonfig sync --apply` after changes. Review native plugin bytes with `canonfig shield review <id> --digest <sha256> --reviewer <name>` before activation. Redirected changes are not permission to publish.

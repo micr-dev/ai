@@ -27,6 +27,7 @@ Microck's current AI operator stack: models, harnesses, AGENTS.md, hooks, MCPs, 
 
 ## Recent public setup changes
 
+- 23/12/2026: Updated AGENTS.md research, tooling and environment guidance.
 - 21/12/2026: Removed OMP Harness; Added Claude Code Harness; Added OpenCode Harness; Added Antigravity Harness; Moved Codex CLI to Primary Harnesses; Updated Astra, Neon, Opus and DeepSeek models; and 4 more.
 - 11/12/2026: Updated Local machine specifications; Added MacBook Workspace; Added Raft Workspace; Added Homelab Workspace.
 - 03/12/2026: Updated selected models; Updated CLI catalogue; Updated MCP inventory and descriptions; Updated hooks and extensions; Updated shared instructions.
@@ -34,7 +35,6 @@ Microck's current AI operator stack: models, harnesses, AGENTS.md, hooks, MCPs, 
 - 22/11/2026: Added GPT 6.2 Astra to Secondary models.
 - 21/11/2026: Added GPT 6.2 Sol to Secondary models.
 - 19/11/2026: Updated skill invocation and communication guidance.
-- 18/11/2026: Updated MCP inventory and capability descriptions; Updated stop gate and herdr hook descriptions.
 
 ## Snapshot pages
 
@@ -80,7 +80,7 @@ The site exposes 37 dated snapshot pages. Use them only when the user asks about
 
 ## AGENTS.md preview
 
-The public AGENTS.md preview is redacted. It has 493 lines in the current source file. It preserves the global manual's structure while omitting local paths, credentials, host details, and private environment values.
+The public AGENTS.md preview is redacted. It has 522 lines in the current source file. It preserves the global manual's structure while omitting local paths, credentials, host details, and private environment values.
 
 ## Answering rules
 
