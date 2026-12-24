@@ -319,7 +319,7 @@ After any modification, use these headings and bullet lists in regular Markdown.
 - The agent may choose deep research when requested or when the task warrants sustained multi-source investigation, without another permission prompt. Follow the `micr-research` deep-research reference for selection criteria, bounded scope and spending limits; respect explicit requests for speed or no deep research.
 - When a provider finds a page, use that provider's extractor when suitable. Skip hosted extraction for raw GitHub, JSON, APIs, and exact-byte work.
 - For YouTube transcripts, follow the `micr-research` media reference and stop after bot detection or HTTP 429 rather than retrying in a loop.
-- For X/Twitter posts, profiles, or searches, load `micr-research` and follow its x.md reference. Use the x.md reader when direct X access is unavailable or inconvenient, and `x-cli` (`x`) or `xurl` only when requested. It reads public X content only and is read-only; respect its hosted limit of 5 uncached search requests per minute per IP, and do not assume degraded web-indexed results are complete or paginated.
+- For X/Twitter posts, profiles, timelines, replies, or searches, load `micr-research` and use `x-cli` (`x`) through its saved session by default. Read as much as the task needs. When X rate-limits a read, wait for the reset time it names. Fall back to the x.md reader only when `x` is not installed or has no session, and use `xurl` only when requested.
 - Reddit inspection MUST go through the `reddit` CLI for posts, comments, subreddit browsing, search, and user activity. Reuse its existing auth and source configuration without printing or copying credentials. If it is missing or fails, report the gap or error rather than silently switching to direct Reddit requests or another scraper.
 - For web search, extraction, GitHub research, Reddit, X/Twitter, Hugging Face Hub, image/video search, and deep or ultra research, load the `micr-research` skill. Its task-based routing and provider references replace the separate search skills. Use one suitable provider first; add providers for identified gaps, failures or independent corroboration, not automatic fan-out.
 
@@ -334,7 +334,7 @@ After any modification, use these headings and bullet lists in regular Markdown.
 
 ## Authentication and CAPTCHA
 
-For authenticated browser reuse, login blockers, or CAPTCHA tooling, read the installed `auth-captcha` skill. Reuse the configured session first. Follow its primary-solver order and authorized 2Captcha fallback. Preserve human-only MFA, identity checks, and Cloudflare destination verification.
+For authenticated browser reuse, login blockers, or CAPTCHA tooling, load the `auth-captcha` skill. Reuse the configured session first. Follow its primary-solver order and authorized 2Captcha fallback. Preserve human-only MFA, identity checks, and Cloudflare destination verification.
 
 ## Choosing models and tools
 
@@ -344,9 +344,11 @@ For moderately complex or long-running tasks, search Hugging Face for specialize
 
 Before release builds, whole-project test suites, or large indexing jobs, read `skill://raft-cli` and inspect the selected host's capacity. Run them in a task-owned Raft workspace to keep this host responsive. Use local execution for focused lightweight checks. If Raft cannot run the workload, report why and ask before running it here. Native macOS or Windows checks use an authorized matching host.
 
-If an L4 GPU request returns `Service Unavailable`, wait and retry the same request. Keep waiting and retrying while that error persists.
+When a GPU I asked for has no free Google Colab capacity, retry the same request about once a second, with the CLI's own assign retries disabled so each attempt fails fast, until it succeeds or I cancel. Keep retrying on HTTP 502, 503, and 504 (`Service Unavailable`) and after `Allocation refused`; run `colab sessions` first in that case, because a GPU may already be assigned or another session may hold it. Stop on any other error.
 
-If Google Colab reports no available GPU capacity, wait and retry the same GPU request until capacity becomes available or the user cancels. Only retry capacity errors under this rule.
+### Blender rendering
+
+Render Blender films through the `sheepit` CLI, which sends frames to the SheepIt render farm: `sheepit submit <file> --frames 1-250`, then `sheepit download <project> <folder>`. Submitting uploads the file to other people's computers, so ask me before sending a `.blend` you did not make for the task. Once the frames are downloaded and checked, remove the project with `sheepit delete <project>`. A Blender render on the Mac at night is expected, because it earns render points then.
 
 ## Code and file discovery
 
@@ -474,7 +476,7 @@ ALWAYS prefer MCP graph tools over grep/glob/file-search for code discovery.
 
 ## Web request user agent
 
-For web requests, use the configured default user agent. It can affect bot detection, so switch to a regular user agent if it causes problems.
+For web requests, use the configured default user agent. It can affect bot detection, so switch to a regular user agent if it causes problems. Treat the user-agent string as an internal request detail: do not include it in public documentation, examples, or posts.
 
 ## Local page hosting
 
@@ -484,13 +486,13 @@ When starting a local web page or development server, bind it to `0.0.0.0` so it
 
 Use the `purelymail-mail` MCP for mail. Find messages with `list_emails_metadata` and read them with `get_emails_content`; pass `mark_as_read: false` for read-only work.
 
-Project addresses on a project's own domain forward to the matching project mailbox, so use that address to find relevant mail. When a new Cloudflare Email Routing destination needs verification, find the message and give the link to the owner to complete the human check.
+Project addresses on a project's own domain forward to the matching project mailbox, never to another project's address, so use that address to find relevant mail. When a new Cloudflare Email Routing destination needs verification, find the message and give the link to the owner to complete the human check.
 
-Search Console and Bing Webmaster Tools use one shared master login for every project. Add each new domain as a Domain property, add the verification TXT record with the domain's DNS provider, then verify and submit the sitemap. For Bing, re-run the import from Google Search Console. Sign-in from automated browsers is blocked, so the owner completes that step when a session signs out.
+Search Console and Bing Webmaster Tools use one shared master login for every project, a single Google account that also signs in to Bing, through a persistent signed-in browser profile. Add each new domain as a Domain property, add the verification TXT record with the domain's DNS provider, then verify and submit the sitemap. For Bing, re-run the import from Google Search Console. Google blocks sign-ins from automated browsers, so the owner signs in once if that profile ever logs out.
 
 ## macOS signing
 
-Release signing on macOS uses a Developer ID Application certificate. Keep the private key and passwords in protected storage, copy them into a task-owned temporary keychain only while signing, and delete that keychain afterwards. Notarize with an App Store Connect API key. Never print or copy passwords into logs, chat or repositories.
+Release signing on macOS uses a Developer ID Application certificate. Keep the private key and passwords in protected storage outside the Mac's keychains, copy them into a task-owned temporary keychain only while signing, and delete that keychain afterwards. Notarize with an App Store Connect API key. Never print or copy passwords into logs, chat or repositories.
 
 ## GitHub Codespaces usage
 
@@ -507,15 +509,15 @@ When remote work requires interactive desktop access, consider Voxl (`voxl`) for
 
 ## OptMem
 
-Every harness and project uses the same `memo` memory CLI. The Linux source host and Windows share one memory store, which Windows reaches over SSH. The Mac's memory is private: it stays on the Mac, and its notes must never be copied to the shared memory or another machine.
+Every harness and project uses the same `memo` memory CLI. The Linux source host and Windows share one memory, which Windows reaches over SSH and calls as `memo.cmd`. The Mac's memory is private: it stays on the Mac, and its notes must never be copied to the shared memory or another machine.
 
-The session-start hook runs `memo wake` for top-level sessions. If no wake text is in context, run it yourself. If it says "Cannot wake", do every compression it asks for, then run wake again. For any other failure, report it; never create another store.
+The session-start hook runs `memo wake` for top-level sessions. If no optmem wake text is in context, run it yourself. If it says "Cannot wake", do every compression it asks for, then run wake again. On any other failure, report it; never create another store.
 
 - Wake shows old notes only as short summaries. Before work on a project or tool, run `memo recall "<name>"`.
-- Before finishing a task, save what will still matter in a month with `memo note "<project>: <one line>"`: a decision, a lesson, a failed approach or a preference of mine. One note per lesson. Do not save progress, status, release hashes, dates, secrets or client-confidential data.
+- Before finishing a task, save what will still matter in a month with `memo note "<project>: <one line>"`, within the CLI's 280-byte limit: a decision, a lesson, a failed approach or a preference of mine. One note per lesson. Do not save progress, status, release hashes, dates, secrets or client-confidential data.
 - When `note` prints a pending compression, do that `nap` before moving on. Keep every project named in the notes it covers.
 - Subagents skip OptMem.
 
 ## Canonfig Shield
 
-Install skills, MCP servers and native plugins through `canonfig shield install -- <original command>`. Never install into harness configuration folders. Edit global instructions in the canonfig global instructions file. Author skills under the canonfig skills directory, documents in the matching category, and MCP entries in the canonfig configuration. Run `canonfig sync --apply` after changes. Review native plugin bytes with `canonfig shield review <id> --digest <sha256> --reviewer <name>` before activation. Redirected changes are not permission to publish.
+Install skills, MCP servers and native plugins through `canonfig shield install -- <original command>`. Never install into harness configuration folders or the shared agent skill directory. Edit global instructions in the canonfig global instructions file. Author skills under the canonfig skills directory, documents in the matching category, and MCP entries in the canonfig configuration. Run `canonfig sync --apply` after changes. Review native plugin bytes with `canonfig shield review <id> --digest <sha256> --reviewer <name>` before activation. Redirected changes are not permission to publish.

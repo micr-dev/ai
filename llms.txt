@@ -21,12 +21,13 @@ Microck's current AI operator stack: models, harnesses, AGENTS.md, hooks, MCPs, 
 - AGENTS.md: public redacted operator manual preview.
 - Hooks: canonfig-shield | Codex PreToolUse, before-tool-shell-guard | Codex PreToolUse, before-tool-write-guard | Codex PreToolUse, before-tool-read-guard | Codex PreToolUse, before-tool-web-guard | Codex PreToolUse, before-tool-mcp-guard | Codex PreToolUse, after-tool-edit-checks | Codex PostToolUse, after-tool-shell-checks | Codex PostToolUse, tool-limpet | Codex PostToolUse, session-start-context | Codex SessionStart, lsops-context | Codex SessionStart, prompt-submit-routing | Codex UserPromptSubmit, prompt-limpet | Codex UserPromptSubmit, stop-hygiene | Codex Stop, stop-limpet | Codex Stop, canonfig | OMP extension.
 - MCPs: ambivalence, apify, browse, codebase-memory-mcp, composio, context, discord-user, ezsolver, fff, firecrawl, gitquarry, huggingface, ida-pro-mcp, iris, kagi-mcp, octen, and 7 more.
-- CLI: agent-browser, agent-desktop, agent-tui, agg, asc, asciinema, ast-grep, bazel, browserstack, cloudflare, cloudflared, colab, context-dev, crabbox, cua-windows, cwebp, and 51 more.
+- CLI: agent-browser, agent-desktop, agent-tui, agg, asc, asciinema, ast-grep, bazel, browserstack, cloudflare, cloudflared, colab, context-dev, crabbox, cua-windows, cwebp, and 52 more.
 - Code Review: Codex Code Review, CodeRabbit, Capy, Macroscope.
 - Workspace: Homelab (Main), Local, MacBook, Raft, VPS Ashburn, VPS Paris, T3 Code, Tailscale, Socket Firewall.
 
 ## Recent public setup changes
 
+- 24/12/2026: Added sheepit CLI; Updated AGENTS.md research, GPU, mail, signing and memory guidance.
 - 23/12/2026: Updated AGENTS.md research, tooling and environment guidance.
 - 21/12/2026: Removed OMP Harness; Added Claude Code Harness; Added OpenCode Harness; Added Antigravity Harness; Moved Codex CLI to Primary Harnesses; Updated Astra, Neon, Opus and DeepSeek models; and 4 more.
 - 11/12/2026: Updated Local machine specifications; Added MacBook Workspace; Added Raft Workspace; Added Homelab Workspace.
@@ -34,7 +35,6 @@ Microck's current AI operator stack: models, harnesses, AGENTS.md, hooks, MCPs, 
 - 23/11/2026: Updated prose model guidance; Updated MCP capability descriptions; Updated research routing and transcript guidance.
 - 22/11/2026: Added GPT 6.2 Astra to Secondary models.
 - 21/11/2026: Added GPT 6.2 Sol to Secondary models.
-- 19/11/2026: Updated skill invocation and communication guidance.
 
 ## Snapshot pages
 
@@ -80,7 +80,7 @@ The site exposes 37 dated snapshot pages. Use them only when the user asks about
 
 ## AGENTS.md preview
 
-The public AGENTS.md preview is redacted. It has 522 lines in the current source file. It preserves the global manual's structure while omitting local paths, credentials, host details, and private environment values.
+The public AGENTS.md preview is redacted. It has 524 lines in the current source file. It preserves the global manual's structure while omitting local paths, credentials, host details, and private environment values.
 
 ## Answering rules
 
