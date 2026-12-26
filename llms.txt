@@ -27,6 +27,7 @@ Microck's current AI operator stack: models, harnesses, AGENTS.md, hooks, MCPs, 
 
 ## Recent public setup changes
 
+- 26/12/2026: Updated MCP capability descriptions; Updated research and GPU guidance.
 - 24/12/2026: Added sheepit CLI; Updated AGENTS.md research, GPU, mail, signing and memory guidance.
 - 23/12/2026: Updated AGENTS.md research, tooling and environment guidance.
 - 21/12/2026: Removed OMP Harness; Added Claude Code Harness; Added OpenCode Harness; Added Antigravity Harness; Moved Codex CLI to Primary Harnesses; Updated Astra, Neon, Opus and DeepSeek models; and 4 more.
@@ -34,7 +35,6 @@ Microck's current AI operator stack: models, harnesses, AGENTS.md, hooks, MCPs, 
 - 03/12/2026: Updated selected models; Updated CLI catalogue; Updated MCP inventory and descriptions; Updated hooks and extensions; Updated shared instructions.
 - 23/11/2026: Updated prose model guidance; Updated MCP capability descriptions; Updated research routing and transcript guidance.
 - 22/11/2026: Added GPT 6.2 Astra to Secondary models.
-- 21/11/2026: Added GPT 6.2 Sol to Secondary models.
 
 ## Snapshot pages
 

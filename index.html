@@ -19,7 +19,7 @@
   <meta property="og:title" content="AI Stack">
   <meta property="og:description" content="Microck's current AI operator stack: models, harnesses, hooks, MCPs, CLI tools, workspace, and review tooling.">
   <meta property="og:url" content="https://ai.micr.dev/">
-  <meta property="og:image" content="https://ai.micr.dev/og-image.png?v=20261224">
+  <meta property="og:image" content="https://ai.micr.dev/og-image.png?v=20261226">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -27,7 +27,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="AI Stack">
   <meta name="twitter:description" content="Microck's current AI operator stack: models, harnesses, hooks, MCPs, CLI tools, workspace, and review tooling.">
-  <meta name="twitter:image" content="https://ai.micr.dev/og-image.png?v=20261224">
+  <meta name="twitter:image" content="https://ai.micr.dev/og-image.png?v=20261226">
   <base href="/">
   
   <!-- Critical local fonts are preloaded; font-display handles progressive rendering. -->
@@ -75,6 +75,13 @@
           </div>
           
           <div class="changelog-timeline">
+            <div class="change-group" data-group="26/12/2026">
+              <div class="change-date font-karla">26/12/2026</div>
+              <div class="change-entries">
+                <div class="change-entry" data-targets="mcps"><h3 class="change-title">Updated MCP capability descriptions</h3></div>
+                <div class="change-entry" data-targets="agents-md"><h3 class="change-title">Updated research and GPU guidance</h3></div>
+              </div>
+            </div>
             <div class="change-group" data-group="24/12/2026">
               <div class="change-date font-karla">24/12/2026</div>
               <div class="change-entries">
@@ -2749,29 +2756,29 @@
         <section class="stack-section" id="mcps">
 <h2 class="section-heading">MCPs</h2>
 <div class="simple-list two-column-list">
-<div class="stack-entry" id="ambivalence"><div class="entry-header"><a class="entry-title-link" href="https://github.com/Microck/ambivalence" rel="noopener noreferrer" target="_blank"><span class="entry-name">ambivalence</span></a></div><p class="entry-description">Captures images and audio from a paired phone, with camera and listening controls.</p></div>
-<div class="stack-entry" id="apify"><div class="entry-header"><a class="entry-title-link" href="https://docs.apify.com/mcp" rel="noopener noreferrer" target="_blank"><span class="entry-name">apify</span></a></div><p class="entry-description">Exposes Apify Actors as tools.</p></div>
-<div class="stack-entry" id="browse"><div class="entry-header"><span class="entry-name">browse</span></div><p class="entry-description">Controls a browser, reads pages and takes screenshots.</p></div>
-<div class="stack-entry" id="codebase-memory-mcp"><div class="entry-header"><a class="entry-title-link" href="https://github.com/Microck/codebase-memory-mcp" rel="noopener noreferrer" target="_blank"><span class="entry-name">codebase-memory-mcp</span></a></div><p class="entry-description">Builds and queries a code knowledge graph.</p></div>
-<div class="stack-entry" id="composio"><div class="entry-header"><a class="entry-title-link" href="https://composio.dev" rel="noopener noreferrer" target="_blank"><span class="entry-name">composio</span></a></div><p class="entry-description">Discovers and runs app tools through a shared server.</p></div>
-<div class="stack-entry" id="context-mcp"><div class="entry-header"><span class="entry-name">context</span></div><p class="entry-description">Searches the web and reads pages.</p></div>
-<div class="stack-entry" id="discord-user"><div class="entry-header"><span class="entry-name">discord-user</span></div><p class="entry-description">Lists Discord servers and channels and searches server messages.</p></div>
+<div class="stack-entry" id="ambivalence"><div class="entry-header"><a class="entry-title-link" href="https://github.com/Microck/ambivalence" rel="noopener noreferrer" target="_blank"><span class="entry-name">ambivalence</span></a></div><p class="entry-description">Captures still images and audio from a paired phone and controls its camera and microphone.</p></div>
+<div class="stack-entry" id="apify"><div class="entry-header"><a class="entry-title-link" href="https://docs.apify.com/mcp" rel="noopener noreferrer" target="_blank"><span class="entry-name">apify</span></a></div><p class="entry-description">Uses Apify Actors for web scraping, data extraction and browser automation.</p></div>
+<div class="stack-entry" id="browse"><div class="entry-header"><span class="entry-name">browse</span></div><p class="entry-description">Controls tabs and runs browser JavaScript in a connected Chrome-family browser.</p></div>
+<div class="stack-entry" id="codebase-memory-mcp"><div class="entry-header"><a class="entry-title-link" href="https://github.com/Microck/codebase-memory-mcp" rel="noopener noreferrer" target="_blank"><span class="entry-name">codebase-memory-mcp</span></a></div><p class="entry-description">Indexes repositories and searches a code knowledge graph, source snippets, call paths and architecture.</p></div>
+<div class="stack-entry" id="composio"><div class="entry-header"><a class="entry-title-link" href="https://composio.dev" rel="noopener noreferrer" target="_blank"><span class="entry-name">composio</span></a></div><p class="entry-description">Discovers and runs tools across connected apps through shared meta-tools.</p></div>
+<div class="stack-entry" id="context-mcp"><div class="entry-header"><span class="entry-name">context</span></div><p class="entry-description">Searches ranked web links and excerpts and reads public pages as Markdown or HTML.</p></div>
+<div class="stack-entry" id="discord-user"><div class="entry-header"><span class="entry-name">discord-user</span></div><p class="entry-description">Lists servers, channels and direct messages and reads or searches messages.</p></div>
 <div class="stack-entry" id="ezsolver"><div class="entry-header"><span class="entry-name">ezsolver</span></div><p class="entry-description">Solves Turnstile challenges for sites the user owns or is authorized to test.</p></div>
-<div class="stack-entry" id="fff-mcp"><div class="entry-header"><a class="entry-title-link" href="https://github.com/dmtrKovalenko/fff" rel="noopener noreferrer" target="_blank"><span class="entry-name">fff</span></a></div><p class="entry-description">Finds files by name and searches file contents.</p></div>
-<div class="stack-entry" id="firecrawl-mcp"><div class="entry-header"><span class="entry-name">firecrawl</span></div><p class="entry-description">Maps and crawls websites and retrieves research paper metadata.</p></div>
-<div class="stack-entry" id="gitquarry"><div class="entry-header"><a class="entry-title-link" href="https://github.com/Microck/gitquarry" rel="noopener noreferrer" target="_blank"><span class="entry-name">gitquarry</span></a></div><p class="entry-description">Searches and inspects GitHub repositories, including their trees and file contents.</p></div>
-<div class="stack-entry" id="huggingface"><div class="entry-header"><span class="entry-name">huggingface</span></div><p class="entry-description">Inspects model, dataset and Space repositories and browses Hub content.</p></div>
-<div class="stack-entry" id="ida-pro-mcp"><div class="entry-header"><a class="entry-title-link" href="https://github.com/mrexodia/ida-pro-mcp" rel="noopener noreferrer" target="_blank"><span class="entry-name">ida-pro-mcp</span></a></div><p class="entry-description">Inspects IDA analysis, including functions, decompilation and references, and edits annotations.</p></div>
-<div class="stack-entry" id="iris"><div class="entry-header"><span class="entry-name">iris</span></div><p class="entry-description">Captures an image of a live page or matching element.</p></div>
-<div class="stack-entry" id="kagi-mcp"><div class="entry-header"><a class="entry-title-link" href="https://github.com/kagisearch/kagimcp" rel="noopener noreferrer" target="_blank"><span class="entry-name">kagi-mcp</span></a></div><p class="entry-description">Searches the web and news, extracts pages and uses Kagi Assistant.</p></div>
-<div class="stack-entry" id="octen"><div class="entry-header"><a class="entry-title-link" href="https://github.com/Octen-Team/octen-mcp" rel="noopener noreferrer" target="_blank"><span class="entry-name">octen</span></a></div><p class="entry-description">Searches the web and news and retrieves company and person information.</p></div>
-<div class="stack-entry" id="openaiDeveloperDocs"><div class="entry-header"><span class="entry-name">openaiDeveloperDocs</span></div><p class="entry-description">Lists and browses OpenAI documentation and retrieves API specifications.</p></div>
+<div class="stack-entry" id="fff-mcp"><div class="entry-header"><a class="entry-title-link" href="https://github.com/dmtrKovalenko/fff" rel="noopener noreferrer" target="_blank"><span class="entry-name">fff</span></a></div><p class="entry-description">Finds files by name and searches file contents with single or multiple text patterns.</p></div>
+<div class="stack-entry" id="firecrawl-mcp"><div class="entry-header"><span class="entry-name">firecrawl</span></div><p class="entry-description">Crawls pages and supports interactive browser sessions.</p></div>
+<div class="stack-entry" id="gitquarry"><div class="entry-header"><a class="entry-title-link" href="https://github.com/Microck/gitquarry" rel="noopener noreferrer" target="_blank"><span class="entry-name">gitquarry</span></a></div><p class="entry-description">Searches GitHub repositories and inspects repository trees and file contents without cloning.</p></div>
+<div class="stack-entry" id="huggingface"><div class="entry-header"><span class="entry-name">huggingface</span></div><p class="entry-description">Inspects model, dataset and Space repositories and reads repository files and documentation.</p></div>
+<div class="stack-entry" id="ida-pro-mcp"><div class="entry-header"><a class="entry-title-link" href="https://github.com/mrexodia/ida-pro-mcp" rel="noopener noreferrer" target="_blank"><span class="entry-name">ida-pro-mcp</span></a></div><p class="entry-description">Decompiles functions, finds cross references and sets disassembly comments.</p></div>
+<div class="stack-entry" id="iris"><div class="entry-header"><span class="entry-name">iris</span></div><p class="entry-description">Captures an image of a live page or its first matching element.</p></div>
+<div class="stack-entry" id="kagi-mcp"><div class="entry-header"><a class="entry-title-link" href="https://github.com/kagisearch/kagimcp" rel="noopener noreferrer" target="_blank"><span class="entry-name">kagi-mcp</span></a></div><p class="entry-description">Searches web and news results, extracts pages and prompts an assistant.</p></div>
+<div class="stack-entry" id="octen"><div class="entry-header"><a class="entry-title-link" href="https://github.com/Octen-Team/octen-mcp" rel="noopener noreferrer" target="_blank"><span class="entry-name">octen</span></a></div><p class="entry-description">Searches the web and news and looks up companies or people.</p></div>
+<div class="stack-entry" id="openaiDeveloperDocs"><div class="entry-header"><span class="entry-name">openaiDeveloperDocs</span></div><p class="entry-description">Searches and browses product documentation, fetches documentation pages and retrieves API specifications.</p></div>
 <div class="stack-entry" id="opensrc-mcp"><div class="entry-header"><a class="entry-title-link" href="https://github.com/dmmulroy/opensrc-mcp" rel="noopener noreferrer" target="_blank"><span class="entry-name">opensrc-mcp</span></a></div><p class="entry-description">Queries and changes fetched source code.</p></div>
-<div class="stack-entry" id="parkour-mcp"><div class="entry-header"><a class="entry-title-link" href="https://github.com/blightbow/parkour-mcp" rel="noopener noreferrer" target="_blank"><span class="entry-name">parkour-mcp</span></a></div><p class="entry-description">Searches the web and retrieves academic papers.</p></div>
-<div class="stack-entry" id="purelymail-mail"><div class="entry-header"><span class="entry-name">purelymail-mail</span></div><p class="entry-description">Lists mailboxes and message metadata, retrieves messages and manages tags.</p></div>
-<div class="stack-entry" id="raft"><div class="entry-header"><span class="entry-name">raft</span></div><p class="entry-description">Creates and manages workspaces, runs commands and tracks jobs.</p></div>
-<div class="stack-entry" id="scrapling"><div class="entry-header"><span class="entry-name">scrapling</span></div><p class="entry-description">Fetches web pages with HTTP or a browser and manages reusable sessions.</p></div>
-<div class="stack-entry" id="zword"><div class="entry-header"><span class="entry-name">zword</span></div><p class="entry-description">Analyzes binaries, functions, references and decompiled code.</p></div>
+<div class="stack-entry" id="parkour-mcp"><div class="entry-header"><a class="entry-title-link" href="https://github.com/blightbow/parkour-mcp" rel="noopener noreferrer" target="_blank"><span class="entry-name">parkour-mcp</span></a></div><p class="entry-description">Searches the web, lists document sections and extracts page content.</p></div>
+<div class="stack-entry" id="purelymail-mail"><div class="entry-header"><span class="entry-name">purelymail-mail</span></div><p class="entry-description">Lists mailboxes, reads messages and manages message tags.</p></div>
+<div class="stack-entry" id="raft"><div class="entry-header"><span class="entry-name">raft</span></div><p class="entry-description">Creates workspaces, runs commands and checks detached job status.</p></div>
+<div class="stack-entry" id="scrapling"><div class="entry-header"><span class="entry-name">scrapling</span></div><p class="entry-description">Fetches pages through HTTP or a browser and opens reusable sessions.</p></div>
+<div class="stack-entry" id="zword"><div class="entry-header"><span class="entry-name">zword</span></div><p class="entry-description">Analyzes imported binaries, functions, references, instructions, metadata and decompiled code.</p></div>
 </div>
 </section>
         
